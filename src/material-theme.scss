@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+
+.menubar-panel.mat-mdc-menu-panel {
+  @include mat.menu-overrides(
+    (
+      container-color: #141416,
+      container-shape: 8px,
+      item-label-text-color: #e4e4e7,
+      item-icon-color: #a1a1aa,
+      item-hover-state-layer-color: #27272a,
+    )
+  );
+  min-width: 176px;
+  padding: 6px;
+  border: 1px solid #27272a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.menubar-panel .mat-mdc-menu-item {
+  min-height: 38px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.menubar-panel .mat-mdc-menu-item:hover {
+  background-color: #27272a;
+  color: #ffffff;
+}
+
+.menubar-panel .mat-mdc-menu-item .mat-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #a1a1aa;
+}
+
+.menubar-panel .menubar-divider.mat-divider {
+  margin: 6px 0;
+  border-top-color: #27272a;
+}
