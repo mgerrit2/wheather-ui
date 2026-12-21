@@ -1,9 +1,9 @@
-import { Component, signal, ViewChild } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, ViewChild, inject } from '@angular/core';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
+import { Router, RouterOutlet } from '@angular/router';
 
 export type MenuAction =
   'new' | 'open' | 'undo' | 'redo' | 'cut' | 'copy' | 'paste' | 'refresh' | 'compact' | 'about';
@@ -31,6 +31,8 @@ export class App {
 
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
+  private readonly router = inject(Router);
+
   activeSubmenu: MenuSubItem[] = [];
 
   // UI state driven by menubar actions
@@ -41,9 +43,9 @@ export class App {
 
   readonly menuItems: MenuEntry[] = [
     {
-      label: 'File',
+      label: 'Data',
       children: [
-        { label: 'New', action: 'new', icon: 'note_add' },
+        { label: 'Wheather Data', action: 'WheatherData', icon: 'cloud' },
         { label: 'Open via trigger', action: 'open', icon: 'folder_open' },
       ],
     },
@@ -75,10 +77,10 @@ export class App {
     console.log('Selected:', sub.action);
 
     switch (sub.action) {
-      case 'new':
-        this.statusMessage.set('Created a new weather workspace.');
+      case 'WheatherData':
+        this.statusMessage.set('Opened WheatherData.');
+        void this.router.navigate(['/wheather']);
         break;
-
       case 'open':
         this.statusMessage.set('Opening via menu trigger...');
         this.someMethod();
