@@ -5,6 +5,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 
+export type MenuAction =
+  'new' | 'open' | 'undo' | 'redo' | 'cut' | 'copy' | 'paste' | 'refresh' | 'compact' | 'about';
+
 interface MenuSubItem {
   label: string;
   action: string;
@@ -19,13 +22,7 @@ interface MenuEntry {
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    MatButtonModule,
-    MatIconModule,
-    MatDividerModule,
-    MatMenuModule,
-  ],
+  imports: [RouterOutlet, MatButtonModule, MatIconModule, MatDividerModule, MatMenuModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -35,6 +32,12 @@ export class App {
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
   activeSubmenu: MenuSubItem[] = [];
+
+  // UI state driven by menubar actions
+  readonly compactMode = signal(false);
+  readonly showAboutDialog = signal(false);
+  readonly lastAction = signal<string | null>(null);
+  readonly statusMessage = signal<string | null>(null);
 
   readonly menuItems: MenuEntry[] = [
     {
@@ -67,12 +70,54 @@ export class App {
     },
   ];
 
-  onSelect(sub: MenuSubItem) {
+  onSelect(sub: MenuSubItem): void {
+    this.lastAction.set(sub.action);
     console.log('Selected:', sub.action);
+
+    switch (sub.action) {
+      case 'new':
+        this.statusMessage.set('Created a new weather workspace.');
+        break;
+
+      case 'open':
+        this.statusMessage.set('Opening via menu trigger...');
+        this.someMethod();
+        break;
+
+      case 'undo':
+        this.statusMessage.set('Undo requested.');
+        break;
+
+      case 'redo':
+        this.statusMessage.set('Redo requested.');
+        break;
+
+      case 'cut':
+      case 'copy':
+      case 'paste':
+        this.statusMessage.set(`Clipboard action: ${sub.label}.`);
+        break;
+
+      case 'refresh':
+        this.statusMessage.set('Refreshing weather data...');
+        // TODO: call your weather service refresh method here
+        break;
+
+      case 'compact': {
+        const next = !this.compactMode();
+        this.compactMode.set(next);
+        this.statusMessage.set(`Compact mode ${next ? 'enabled' : 'disabled'}.`);
+        break;
+      }
+
+      case 'about':
+        this.showAboutDialog.set(true);
+        this.statusMessage.set(`${this.title()} — Angular Material Menubar`);
+        break;
+    }
   }
 
   someMethod() {
     this.trigger?.openMenu();
   }
-
 }

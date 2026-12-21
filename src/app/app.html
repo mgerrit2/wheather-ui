@@ -6,8 +6,18 @@
 <!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+@if (statusMessage()) {
+  <div class="status-bar">
+    {{ statusMessage() }}
+  </div>
+}
 <header class="top-menubar-wrap">
-  <nav class="menubar" aria-label="Main menu">
+  <nav
+    class="menubar"
+    [class.menubar--compact]="compactMode()"
+    aria-label="Main menu"
+  >
+
     @for (item of menuItems; track item.label) {
       <button
         type="button"
@@ -21,8 +31,8 @@
     }
   </nav>
 </header>
-
 <mat-menu #dropdownMenu="matMenu" class="menubar-panel">
+
   @for (sub of activeSubmenu; track sub.label) {
     <button mat-menu-item (click)="onSelect(sub)">
       @if (sub.icon) {
