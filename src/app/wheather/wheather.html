@@ -1,1 +1,100 @@
-<p>wheather works!</p>
+
+<div class="container-fluid">
+<p>Wheather data</p>
+
+  <form [formGroup]="form" >
+    <div class="ms-2">
+      <div class="row">
+        <button matFab extended type="button" (click)="updateDataEvent()">
+          <mat-icon>refresh</mat-icon>
+          Update data
+        </button>
+
+      </div>
+
+      <div class="row w-25">
+        <mat-form-field appearance="outline">
+          <mat-label>Gemeente</mat-label>
+          <input
+            matInput placeholder="Placeholder"
+            formControlName="municipalitie"
+            class="gemeente-input"
+          >
+        </mat-form-field>
+      </div>
+
+      <mat-accordion>
+        <mat-expansion-panel [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-decoration-none"
+              >
+                Weerdata
+              </a>
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ getMunicipalitie.value }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+
+          <div>
+            <span class="fw-semibold">Country:</span>
+            {{ getCountry.value }}
+          </div>
+
+          <div>
+            <span class="fw-semibold">Lat:</span>
+            {{ getLat.value }}
+          </div>
+
+          <div>
+            <span class="fw-semibold">Lon:</span>
+            {{ getLon.value }}
+          </div>
+
+          <div>
+            <span class="fw-semibold">Timezone:</span>
+            {{ getTimezone.value }}
+          </div>
+          <hr class="my-2" />
+          <div>
+            <span class="fw-semibold">Temperture:</span>
+            {{ getTemperatureC.value }}@if(getTemperatureC.value !== ""){ &deg;C}
+          </div>
+          <div>
+            <span class="fw-semibold">Temperture:</span>
+            {{ getTemperatureF.value }}@if(getTemperatureF.value !== ""){ &deg;F}
+          </div>
+          <div>
+            <span class="fw-semibold">Is day:</span>
+            {{ Number(getIsDay.value) === 1 }}
+          </div>
+          <div>
+            <span class="fw-semibold">Condition:</span>
+            {{ getCondition.value}}
+          </div>
+          <div>
+            <span class="fw-semibold">wind:</span>
+            {{ getWindMph.value}}@if( getWindMph.value!==''){ mph}
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Details</mat-panel-title>
+            <mat-panel-description>Extra info</mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <p>Content inside the second panel.</p>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+    </div>
+  </form>
+
+
+</div>
