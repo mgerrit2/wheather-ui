@@ -12,7 +12,7 @@
 
       </div>
 
-      <div class="row w-25">
+      <div class="row w-25 mt-3">
         <mat-form-field appearance="outline">
           <mat-label>Gemeente</mat-label>
           <input
@@ -23,76 +23,158 @@
         </mat-form-field>
       </div>
 
-      <mat-accordion>
-        <mat-expansion-panel [expanded]="true">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-decoration-none"
-              >
-                Weerdata
-              </a>
-            </mat-panel-title>
-            <mat-panel-description>
-              {{ getMunicipalitie.value }}
-            </mat-panel-description>
-          </mat-expansion-panel-header>
+      <div class="row">
+        <mat-accordion>
+          <mat-expansion-panel [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-decoration-none"
+                >
+                  Weerdata
+                </a>
+              </mat-panel-title>
+              <mat-panel-description>
+                {{ getMunicipalitie.value }}
+              </mat-panel-description>
+            </mat-expansion-panel-header>
 
 
-          <div>
-            <span class="fw-semibold">Country:</span>
-            {{ getCountry.value }}
-          </div>
+            <div>
+              <span class="fw-semibold">Country:</span>
+              {{ getCountry.value }}
+            </div>
 
-          <div>
-            <span class="fw-semibold">Lat:</span>
-            {{ getLat.value }}
-          </div>
+            <div>
+              <span class="fw-semibold">Lat:</span>
+              {{ getLat.value }}
+            </div>
 
-          <div>
-            <span class="fw-semibold">Lon:</span>
-            {{ getLon.value }}
-          </div>
+            <div>
+              <span class="fw-semibold">Lon:</span>
+              {{ getLon.value }}
+            </div>
 
-          <div>
-            <span class="fw-semibold">Timezone:</span>
-            {{ getTimezone.value }}
-          </div>
-          <hr class="my-2" />
-          <div>
-            <span class="fw-semibold">Temperture:</span>
-            {{ getTemperatureC.value }}@if(getTemperatureC.value !== ""){ &deg;C}
-          </div>
-          <div>
-            <span class="fw-semibold">Temperture:</span>
-            {{ getTemperatureF.value }}@if(getTemperatureF.value !== ""){ &deg;F}
-          </div>
-          <div>
-            <span class="fw-semibold">Is day:</span>
-            {{ Number(getIsDay.value) === 1 }}
-          </div>
-          <div>
-            <span class="fw-semibold">Condition:</span>
-            {{ getCondition.value}}
-          </div>
-          <div>
-            <span class="fw-semibold">wind:</span>
-            {{ getWindMph.value}}@if( getWindMph.value!==''){ mph}
-          </div>
-        </mat-expansion-panel>
-
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>
-            <mat-panel-title>Details</mat-panel-title>
-            <mat-panel-description>Extra info</mat-panel-description>
-          </mat-expansion-panel-header>
-
-          <p>Content inside the second panel.</p>
-        </mat-expansion-panel>
-      </mat-accordion>
-
+            <div>
+              <span class="fw-semibold">Timezone:</span>
+              {{ getTimezone.value }}
+            </div>
+            <hr class="my-2" />
+            <div>
+              <span class="fw-semibold">Temperture:</span>
+              {{ getTemperatureC.value }}@if(getTemperatureC.value !== ""){ &deg;C | }{{ getTemperatureF.value }}@if(getTemperatureF.value !== ""){ &deg;F}
+            </div>
+            <div>
+              <span class="fw-semibold">Is day:</span>
+              {{ Number(getIsDay.value) === 1 }}
+            </div>
+            <div>
+              <span class="fw-semibold">Condition:</span>
+              {{ getCondition.value}}
+            </div>
+            <div>
+              <span class="fw-semibold">Wind:</span>
+              {{ getWindKph.value}}@if( getWindKph.value!==''){ kph | }{{ getWindMph.value}}@if( getWindMph.value!==''){ mph}
+            </div>
+            <div>
+              <span class="fw-semibold">Wind degree:</span>
+              {{ getWindDegree.value}}@if( getWindMph.value!==''){&deg;}
+            </div>
+            <div>
+              <span class="fw-semibold">Wind direction:</span>
+              {{ getWindDir.value}}
+            </div>
+            <div>
+              <span class="fw-semibold">Atmospheric (barometric) pressure:</span>
+              {{ getPressureMb.value}}@if( getPressureMb.value!==''){ mb | }{{ getPressureIn.value}}@if( getPressureIn.value!==''){ hPa}
+            </div>
+            <div>
+              <span class="fw-semibold">Precipitation:</span>
+              {{ getPrecipMM.value}}@if( getPressureIn.value!==''){ mm | }{{ getPrecipIn.value}}@if( getPrecipIn.value!==''){ inch}
+            </div>
+            <div>
+              <span class="fw-semibold">Humidity:</span>
+              {{ getHumidity.value}}@if( getHumidity.value!==''){%}
+            </div>
+            <div>
+              <span class="fw-semibold">Cloud:</span>
+              {{ getCloud.value}}@if( getCloud.value!==''){%}
+            </div>
+            <div>
+              <span class="fw-semibold">Feels like:</span>
+              {{ getFeelslikeC.value}}@if( getFeelslikeC.value!==''){&deg;C | }{{ getFeelslikeF.value}}@if( getFeelslikeF.value!==''){&deg;F}
+            </div>
+            <div>
+              <span class="fw-semibold">Windchill:</span>
+              {{ getWindchillC.value}}@if( getHeatindexC.value!==''){&deg;C | }{{ getWindchillF.value}}@if( getWindchillF.value!==''){&deg;F}
+            </div>
+            <div
+              class="fw-semibold"
+              matTooltip="
+              - 27–32 °C: Caution. Fatigue is possible with prolonged exposure and physical activity.&#10;&#10;
+              - 32–41 °C: Extreme Caution. Heat cramps and heat exhaustion are possible.&#10;&#10;
+              - 41–54 °C: Danger. Heat cramps and heat exhaustion are likely; heat stroke is probable with continued activity.
+              - Over 54 °C: Extreme Danger. Heat stroke is imminent.
+              "
+              matTooltipPosition="above"
+              matTooltipClass="tooltip-right-top"
+            >
+              <span class="fw-semibold">Heat index:</span>
+              {{ getHeatindexC.value}}@if( getHeatindexC.value!==''){&deg;C | }{{ getHeatindexF.value}}@if( getHeatindexF.value!==''){&deg;F}
+            </div>
+            <div>
+              <span class="fw-semibold">Dew point temperature:</span>
+              {{ getDewpointC.value}}@if( getDewpointC.value!==''){&deg;C | }{{ getDewpointF.value}}@if( getDewpointF.value!==''){&deg;F}
+            </div>
+            <div>
+              <span class="fw-semibold">Horizontal visibility:</span>
+              {{ getVisKm.value}}@if( getVisKm.value!==''){ km | }{{getVisMiles.value}}@if(getVisMiles.value !==''){ miles}
+            </div>
+            <div>
+              <span class="fw-semibold">UV index:</span>
+              {{ getUV.value}}
+            </div>
+            <div>
+              <span class="fw-semibold">Maximum wind gust speed:</span>
+              {{ getGustkph.value}}@if( getGustkph.value!==''){ km | }{{getGustMph.value}}@if(getGustMph.value !==''){ miles}
+            </div>
+            <div>
+              <span class="fw-semibold">Will it rain:</span>
+              @if( getWillItRain.value!==''){false} @else {true}
+            </div>
+            <div>
+              <span class="fw-semibold">Chance of rain:</span>
+              {{getChanceOfRain.value}} @if( getChanceOfRain.value!==''){%}
+            </div>
+            <div>
+              <span class="fw-semibold">Will it snow:</span>
+              @if( getWillItSnow.value!==''){false} @else {true}
+            </div>
+            <div>
+              <span class="fw-semibold">Chance of snow:</span>
+              {{getChanceOfSnow.value}} @if( getChanceOfRain.value!==''){%}
+            </div>
+            <div>
+              <span class="fw-semibold">Wet-bulb temperature :</span>
+              {{ getWetbulbC.value}}@if( getWetbulbC.value!==''){&deg;C | }{{ getWetbulbF.value}}@if( getWetbulbF.value!==''){&deg;F}
+            </div>
+            <div>
+              <span class="fw-semibold">Shortwave solar radiation:</span>
+              {{ getShortRad.value}}@if( getShortRad.value!==''){ W/m²}
+            </div>
+            <div>
+              <span class="fw-semibold">Direct normal irradiance:</span>
+              {{ getDni.value}}@if( getDni.value!==''){ W/m²}
+            </div>
+            <div>
+              <span class="fw-semibold">Global tilted irradiance:</span>
+              {{ getGti.value}}@if( getGti.value!==''){ W/m²}
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
     </div>
   </form>
 
