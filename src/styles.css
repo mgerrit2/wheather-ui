@@ -2,10 +2,11 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #09090b;
-  color: #e4e4e7;
+  background-color: #09090b; /* background color*/
+  color: #e4e4e7;/* text color*/
 }/* You can add global styles to this file, and also import other style files */
 
+/*region tooltip*/
 .tooltip-right-top {
   transform: translate(50%, -4px);
 }
@@ -16,9 +17,11 @@ body {
   line-height: 1.0; /* Tighter line spacing (default is ~1.5) */
   padding: 6px 10px; /* Slightly more compact box */
 }
+/*endregion*/
 
 
 /*region make select component get a background*/
+
 .mat-mdc-select-panel {
   background-color: #1f1f1f !important;
   color: #e0e0e0 !important;
@@ -30,6 +33,7 @@ body {
 .cdk-overlay-container {
   z-index: 1000;
 }
+
 /*endregion*/
 
 /*region remove spacing between text*/
@@ -43,7 +47,7 @@ body {
 /*endregion*/
 
 /*region fix padding, border & dark mode look for the outline field*/
-.municipality-field {
+.select-field {
   width: 240px;
 }
 
@@ -53,29 +57,67 @@ body {
   padding-right: 12px !important;
   min-height: 44px;
 }
+.mat-mdc-select-panel .mat-mdc-option .mdc-list-item__primary-text {
+  margin-left: -10px !important;
+}
+
+/* Move selected value ("Aalst") 10px to the left */
+.select-field .mat-mdc-select-trigger,
+.municipality-field .mat-mdc-select-trigger {
+  padding-left: 0; /* override default MDC trigger spacing if needed */
+}
+
+.select-field .mat-mdc-select-value,
+.municipality-field .mat-mdc-select-value {
+  margin-left: 10px !important;
+  padding-left: 0 !important;
+}
 
 /* Soften the outline borders to match #09090b dark mode */
-.municipality-field .mdc-notched-outline__leading,
-.municipality-field .mdc-notched-outline__notch,
-.municipality-field .mdc-notched-outline__trailing {
+.select-field .mdc-notched-outline__leading,
+.select-field .mdc-notched-outline__notch,
+.select-field .mdc-notched-outline__trailing {
   border-color: #3f3f46 !important;
 }
 
-.municipality-field:hover .mdc-notched-outline__leading,
-.municipality-field:hover .mdc-notched-outline__notch,
-.municipality-field:hover .mdc-notched-outline__trailing {
+.select-field:hover .mdc-notched-outline__leading,
+.select-field:hover .mdc-notched-outline__notch,
+.select-field:hover .mdc-notched-outline__trailing {
   border-color: #71717a !important;
 }
 
 /* Style label, selected value, and arrow */
-.municipality-field .mdc-floating-label,
-.municipality-field .mat-mdc-select-value-text,
-.municipality-field .mat-mdc-select-arrow {
+.select-field .mdc-floating-label,
+.select-field .mat-mdc-select-value-text,
+.select-field .mat-mdc-select-arrow {
   color: #e4e4e7 !important;
 }
 
 /* Ensure the label notch doesn't touch the border */
-.municipality-field .mdc-floating-label--float-above {
+.select-field .mdc-floating-label--float-above {
   padding: 0 4px;
+}
+/*endregion*/
+
+/*region Select-search*/
+.select-search-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #1f1f1f;
+  padding: 8px;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.select-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #121214;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
 }
 /*endregion*/
