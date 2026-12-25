@@ -17,3 +17,65 @@ body {
   padding: 6px 10px; /* Slightly more compact box */
 }
 
+
+/*region make select component get a background*/
+.mat-mdc-select-panel {
+  background-color: #1f1f1f !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  padding: 4px 0 !important;
+}
+
+.cdk-overlay-container {
+  z-index: 1000;
+}
+/*endregion*/
+
+/*region remove spacing between text*/
+.mat-mdc-select-panel .mat-mdc-option {
+  min-height: 30px !important; /* Use block comments in CSS, not // */
+  height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 30px !important;
+}
+/*endregion*/
+
+/*region fix padding, border & dark mode look for the outline field*/
+.municipality-field {
+  width: 240px;
+}
+
+/* Give the text & arrow breathing room inside the outline */
+.municipality-field .mat-mdc-form-field-infix {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  min-height: 44px;
+}
+
+/* Soften the outline borders to match #09090b dark mode */
+.municipality-field .mdc-notched-outline__leading,
+.municipality-field .mdc-notched-outline__notch,
+.municipality-field .mdc-notched-outline__trailing {
+  border-color: #3f3f46 !important;
+}
+
+.municipality-field:hover .mdc-notched-outline__leading,
+.municipality-field:hover .mdc-notched-outline__notch,
+.municipality-field:hover .mdc-notched-outline__trailing {
+  border-color: #71717a !important;
+}
+
+/* Style label, selected value, and arrow */
+.municipality-field .mdc-floating-label,
+.municipality-field .mat-mdc-select-value-text,
+.municipality-field .mat-mdc-select-arrow {
+  color: #e4e4e7 !important;
+}
+
+/* Ensure the label notch doesn't touch the border */
+.municipality-field .mdc-floating-label--float-above {
+  padding: 0 4px;
+}
+/*endregion*/
