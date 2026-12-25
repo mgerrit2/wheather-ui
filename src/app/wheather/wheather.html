@@ -12,16 +12,35 @@
 
       </div>
 
-      <div class="row w-25 mt-3">
-        <mat-form-field appearance="outline">
-          <mat-label>Gemeente</mat-label>
-          <input
-            matInput placeholder="Placeholder"
-            formControlName="municipalitie"
-            class="gemeente-input"
+      <mat-form-field appearance="outline" class="municipality-field">
+        <mat-label>Gemeente</mat-label>
+        <mat-select
+          formControlName="municipalityPostcode"
+          panelClass="municipality-panel"
+          (openedChange)="onSelectOpenedChange($event)"
+        >
+          <div class="municipality-search-wrapper"
+               (click)="$event.stopPropagation()"
+               (keydown)="$event.stopPropagation()"
           >
-        </mat-form-field>
-      </div>
+            <input
+              #municipalitySearchInput
+              type="text"
+              class="municipality-search-input"
+              placeholder="Zoek gemeente of postcode..."
+              [formControl]="municipalityFilterCtrl"
+              autocomplete="off"
+              (mousedown)="$event.stopPropagation()"
+            />
+          </div>
+
+          @for (postalcode of filteredMunicipalities; track postalcode.postcode + postalcode.mun_name_nl) {
+            <mat-option [value]="postalcode.postcode">{{ postalcode.mun_name_nl }}</mat-option>
+          } @empty {
+            <mat-option disabled>Geen resultaten</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
 
       <div class="row">
         <mat-accordion>

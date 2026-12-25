@@ -1,14 +1,25 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, DestroyRef, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { WeatherService } from '../rest/service/weather-service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSelectModule } from '@angular/material/select';
+import {BelgiumPostalCodeResponse} from "../rest/dto/belgium-postal/BelgiumPostalCodeResponse"
+import { BelgiumMunicipalityService } from '../rest/service/belgium-municipality-service';
+import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/MunicipalityFilterParams'
 
 
 @Component({
@@ -21,12 +32,30 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     ReactiveFormsModule,
     MatExpansionModule,
     MatTooltipModule,
+    MatSelectModule,
+    FormsModule,
   ],
   templateUrl: './wheather.html',
   styleUrl: './wheather.css',
 })
-export class Wheather {
+export class Wheather implements OnInit {
   private readonly weatherService = inject(WeatherService);
+  private readonly belgiumMunicipalityService = inject(BelgiumMunicipalityService);
+
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  @ViewChild('municipalitySearchInput')
+  private municipalitySearchInput?: ElementRef<HTMLInputElement>;
+
+  selectedGemeente: string = '';
+  municipalityFilterCtrl = new FormControl('', { nonNullable: true });
+  filteredMunicipalities: BelgiumPostalCodeResponse['results'] = [];
+
+  belgiumPostalCodeResponse: BelgiumPostalCodeResponse = {
+    total_count: 0,
+    results: [],
+  };
 
   form = new FormGroup({
     municipalitie: new FormControl('diepenbeek', {
@@ -74,7 +103,55 @@ export class Wheather {
     diffRad: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
     dni: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
     gti: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
+    municipalityPostcode: new FormControl('', { nonNullable: true }),
   });
+
+  /**
+   * Initializes the component state, loads initial weather and municipality data,
+   * and sets up reactive subscriptions for postcode selection and dropdown filtering.
+   *
+   * Subscriptions are automatically cleaned up when the component is destroyed.
+   */
+  async ngOnInit() {
+    // Seed the initial query municipality from the form control before the first fetch.
+    this.selectedGemeente = this.getMunicipalitie.value;
+
+    // Fetch initial weather data and populate the municipality dropdown list.
+    await this.load();
+    await this.loadMunicipality();
+
+    // Sync the municipality text field and reload weather when a dropdown postcode is chosen.
+    this.getMunicipalityPostcode.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((postcode) => {
+        const selected = this.belgiumPostalCodeResponse.results.find(
+          (item) => item.postcode === postcode,
+        );
+        if (selected) {
+          this.selectedGemeente = selected.mun_name_nl;
+          // Suppress valueChanges on `municipalitie` to avoid redundant/looping updates.
+          this.getMunicipalitie.setValue(selected.mun_name_nl, { emitEvent: false });
+          void this.load();
+        }
+      });
+
+    // Filter the municipality options case-insensitively by Dutch name or postal code.
+    this.municipalityFilterCtrl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((search) => {
+        const term = (search ?? '').trim().toLowerCase();
+        if (!term) {
+          this.filteredMunicipalities = [...this.belgiumPostalCodeResponse.results];
+          return;
+        }
+
+        this.filteredMunicipalities = this.belgiumPostalCodeResponse.results.filter((item) => {
+          const name = (item.mun_name_nl ?? '').toLowerCase();
+          const code = String(item.postcode ?? '').toLowerCase();
+          return name.includes(term) || code.includes(term);
+        });
+      });
+  }
 
   //region getters for formcontrol
   get getMunicipalitie(): FormControl<string> {
@@ -179,7 +256,7 @@ export class Wheather {
     return this.form.controls.willItRain;
   }
   get getChanceOfRain(): FormControl<string> {
-    return this.form.controls.willItRain;
+    return this.form.controls.chanceOfRain;
   }
   get getWillItSnow(): FormControl<string> {
     return this.form.controls.willItSnow;
@@ -205,12 +282,76 @@ export class Wheather {
   get getGti(): FormControl<string> {
     return this.form.controls.gti;
   }
+  get getMunicipalityPostcode(): FormControl<string> {
+    return this.form.controls.municipalityPostcode;
+  }
+
   //endregion
 
+  /**
+   * Loads Belgian municipality postal code records, filters out entries without a
+   * Dutch municipality name, sorts them alphabetically using Belgian Dutch collation,
+   * and updates both the master and filtered dropdown lists.
+   *
+   * @returns A promise that resolves once the municipality lists are populated.
+   */
+  async loadMunicipality() {
+    // Request all municipalities without applying province, code, or name filters.
+    const municipalityFilterParams: MunicipalityFilterParams = {
+      province: undefined, // or your form/filter values
+      code: undefined,
+      name: undefined,
+    };
+
+    const resultPostalCodeResponse = await firstValueFrom(
+      this.belgiumMunicipalityService.getMunicipalities(municipalityFilterParams),
+    );
+
+    // Exclude null/blank Dutch names to avoid localeCompare runtime errors, then sort.
+    const sortedResults = [...resultPostalCodeResponse.results]
+      .filter((item) => item.mun_name_nl != null && item.mun_name_nl.trim() !== '')
+      .sort((a, b) =>
+        (a.mun_name_nl ?? '').localeCompare(b.mun_name_nl ?? '', 'nl-BE', {
+          sensitivity: 'base',
+        }),
+      );
+
+    // Preserve response metadata while replacing results with the sorted array.
+    this.belgiumPostalCodeResponse = {
+      ...resultPostalCodeResponse,
+      results: sortedResults,
+    };
+
+    // Seed the filtered list with a shallow copy so search filtering does not mutate results.
+    this.filteredMunicipalities = [...sortedResults];
+  }
+
+  /**
+   * Handles open/close state changes for the municipality select dropdown.
+   * Automatically focuses the search input when opened, and resets the filter
+   * when closed so the full list is available on the next open.
+   *
+   * @param opened `true` when the dropdown panel opens; `false` when it closes.
+   */
+  onSelectOpenedChange(opened: boolean) {
+    if (opened) {
+      // Defer focus until the CDK overlay finishes rendering the input into the DOM.
+      setTimeout(() => this.municipalitySearchInput?.nativeElement.focus(), 0);
+    } else {
+      // Emit event so the valueChanges subscription restores the full unfiltered list.
+      this.municipalityFilterCtrl.setValue('', { emitEvent: true });
+    }
+  }
+
   async updateDataEvent() {
+    this.selectedGemeente = this.getMunicipalitie.value;
+    await this.load();
+  }
+
+  async load(): Promise<void> {
     try {
       const result = await firstValueFrom(
-        this.weatherService.getCurrentWeather(this.getMunicipalitie.value),
+        this.weatherService.getCurrentWeather(this.selectedGemeente),
       );
 
       this.getCountry.setValue(result.location.country);
@@ -234,7 +375,7 @@ export class Wheather {
       this.getCloud.setValue(result?.current?.cloud.toString() ?? '');
       this.getFeelslikeC.setValue(result?.current?.feelslike_c.toString() ?? '');
       this.getFeelslikeF.setValue(result?.current?.feelslike_f.toString() ?? '');
-      this.getWindchillC.setValue(result?.current?.wind_mph.toString() ?? '');
+      this.getWindchillC.setValue(result?.current?.windchill_c.toString() ?? '');
       this.getWindchillF.setValue(result?.current?.windchill_f.toString() ?? '');
       this.getHeatindexC.setValue(result?.current?.heatindex_c.toString() ?? '');
       this.getHeatindexF.setValue(result?.current?.heatindex_f.toString() ?? '');
