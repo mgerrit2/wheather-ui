@@ -24,6 +24,7 @@ import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/Municipalit
 
 @Component({
   selector: 'app-wheather',
+  standalone: true,
   imports: [
     MatButtonModule,
     MatFormFieldModule,
@@ -41,7 +42,6 @@ import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/Municipalit
 export class Wheather implements OnInit {
   private readonly weatherService = inject(WeatherService);
   private readonly belgiumMunicipalityService = inject(BelgiumMunicipalityService);
-
 
   private readonly destroyRef = inject(DestroyRef);
 
