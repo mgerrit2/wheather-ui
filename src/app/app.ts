@@ -46,7 +46,7 @@ export class App {
       label: 'Data',
       children: [
         { label: 'Wheather Data', action: 'WheatherData', icon: 'cloud' },
-        { label: 'Open via trigger', action: 'open', icon: 'folder_open' },
+        { label: 'Wbgt', action: 'wbgt', icon: 'device_thermostat' },
       ],
     },
     {
@@ -81,9 +81,9 @@ export class App {
         this.statusMessage.set('Opened WheatherData.');
         void this.router.navigate(['/wheather']);
         break;
-      case 'open':
+      case 'wbgt':
         this.statusMessage.set('Opening via menu trigger...');
-        this.someMethod();
+        void this.router.navigate(['/wbgt']);
         break;
 
       case 'undo':
