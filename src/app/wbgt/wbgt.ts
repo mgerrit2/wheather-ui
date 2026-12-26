@@ -19,6 +19,7 @@ import { firstValueFrom } from 'rxjs';
 import { WbgtApiService } from '../rest/service/wbgt-api-service';
 import { WbgtParameterDTO } from '../rest/dto/wbgt/WbgtParameterDTO';
 import { HttpErrorResponse } from '@angular/common/http';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-wbgt',
@@ -33,6 +34,7 @@ import { HttpErrorResponse } from '@angular/common/http';
     MatLabel,
     MatOption,
     MatSelect,
+    DecimalPipe,
   ],
   templateUrl: './wbgt.html',
   styleUrl: './wbgt.css',
@@ -127,7 +129,7 @@ export class Wbgt implements OnInit {
         typeOfWork: result?.type_of_work ?? '',
         riskAssessment: result?.risk_assessment ?? '',
         flagColor: result?.flag_color ?? '',
-        operationalActionPlan: result.Operational_Action_Plan ?? ''
+        operationalActionPlan: result.Operational_Action_Plan ?? '',
       });
     } catch (e: unknown) {
       if (e instanceof HttpErrorResponse) {
