@@ -20,6 +20,7 @@ import { MatSelectModule } from '@angular/material/select';
 import {BelgiumPostalCodeResponse} from "../rest/dto/belgium-postal/BelgiumPostalCodeResponse"
 import { BelgiumMunicipalityService } from '../rest/service/belgium-municipality-service';
 import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/MunicipalityFilterParams'
+import { DecimalPipe } from '@angular/common';
 
 
 @Component({
@@ -35,6 +36,7 @@ import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/Municipalit
     MatTooltipModule,
     MatSelectModule,
     FormsModule,
+    DecimalPipe,
   ],
   templateUrl: './wheather.html',
   styleUrl: './wheather.css',
@@ -157,131 +159,6 @@ export class Wheather implements OnInit {
   get getMunicipalitie(): FormControl<string> {
     return this.form.controls.municipalitie;
   }
-  get getCountry(): FormControl<string> {
-    return this.form.controls.country;
-  }
-
-  get getLat(): FormControl<string> {
-    return this.form.controls.lat;
-  }
-
-  get getLon(): FormControl<string> {
-    return this.form.controls.lon;
-  }
-  get getTimezone(): FormControl<string> {
-    return this.form.controls.timezone;
-  }
-  get getTemperatureC(): FormControl<string> {
-    return this.form.controls.temperatureC;
-  }
-  get getTemperatureF(): FormControl<string> {
-    return this.form.controls.temperatureF;
-  }
-  get getIsDay(): FormControl<string> {
-    return this.form.controls.isDay;
-  }
-  get getCondition(): FormControl<string> {
-    return this.form.controls.condition;
-  }
-  get getWindMph(): FormControl<string> {
-    return this.form.controls.windMph;
-  }
-  get getWindKph(): FormControl<string> {
-    return this.form.controls.windKph;
-  }
-  get getWindDegree(): FormControl<string> {
-    return this.form.controls.windDegree;
-  }
-  get getWindDir(): FormControl<string> {
-    return this.form.controls.windDir;
-  }
-  get getPressureMb(): FormControl<string> {
-    return this.form.controls.pressureMb;
-  }
-  get getPressureIn(): FormControl<string> {
-    return this.form.controls.pressureIn;
-  }
-  get getPrecipMM(): FormControl<string> {
-    return this.form.controls.precipMM;
-  }
-  get getPrecipIn(): FormControl<string> {
-    return this.form.controls.precipIn;
-  }
-  get getHumidity(): FormControl<string> {
-    return this.form.controls.humidity;
-  }
-  get getCloud(): FormControl<string> {
-    return this.form.controls.cloud;
-  }
-  get getFeelslikeC(): FormControl<string> {
-    return this.form.controls.feelslikeC;
-  }
-  get getFeelslikeF(): FormControl<string> {
-    return this.form.controls.feelslikeF;
-  }
-  get getWindchillC(): FormControl<string> {
-    return this.form.controls.windchillC;
-  }
-  get getWindchillF(): FormControl<string> {
-    return this.form.controls.windchillF;
-  }
-  get getHeatindexC(): FormControl<string> {
-    return this.form.controls.heatindexC;
-  }
-  get getHeatindexF(): FormControl<string> {
-    return this.form.controls.heatindexF;
-  }
-  get getDewpointC(): FormControl<string> {
-    return this.form.controls.dewpointC;
-  }
-  get getDewpointF(): FormControl<string> {
-    return this.form.controls.dewpointF;
-  }
-  get getVisKm(): FormControl<string> {
-    return this.form.controls.visKm;
-  }
-  get getVisMiles(): FormControl<string> {
-    return this.form.controls.visMiles;
-  }
-  get getUV(): FormControl<string> {
-    return this.form.controls.uv;
-  }
-  get getGustMph(): FormControl<string> {
-    return this.form.controls.gustMph;
-  }
-  get getGustkph(): FormControl<string> {
-    return this.form.controls.gustkph;
-  }
-  get getWillItRain(): FormControl<string> {
-    return this.form.controls.willItRain;
-  }
-  get getChanceOfRain(): FormControl<string> {
-    return this.form.controls.chanceOfRain;
-  }
-  get getWillItSnow(): FormControl<string> {
-    return this.form.controls.willItSnow;
-  }
-  get getChanceOfSnow(): FormControl<string> {
-    return this.form.controls.chanceOfSnow;
-  }
-  get getWetbulbC(): FormControl<string> {
-    return this.form.controls.wetbulbC;
-  }
-  get getWetbulbF(): FormControl<string> {
-    return this.form.controls.wetbulbF;
-  }
-  get getShortRad(): FormControl<string> {
-    return this.form.controls.shortRad;
-  }
-  get getDiffRad(): FormControl<string> {
-    return this.form.controls.diffRad;
-  }
-  get getDni(): FormControl<string> {
-    return this.form.controls.dni;
-  }
-  get getGti(): FormControl<string> {
-    return this.form.controls.gti;
-  }
   get getMunicipalityPostcode(): FormControl<string> {
     return this.form.controls.municipalityPostcode;
   }
@@ -354,48 +231,50 @@ export class Wheather implements OnInit {
         this.weatherService.getCurrentWeather(this.selectedGemeente),
       );
 
-      this.getCountry.setValue(result.location.country);
-      this.getLat.setValue(result?.location?.lat.toString() ?? '');
-      this.getLon.setValue(result?.location?.lon.toString() ?? '');
-      this.getTimezone.setValue(result?.location?.tz_id ?? '');
+      this.form.patchValue({
+        country: result?.location?.country ?? '',
+        lat: result?.location?.lat?.toString() ?? '',
+        lon: result?.location?.lon?.toString() ?? '',
+        timezone: result?.location?.tz_id ?? '',
+        temperatureC: result?.current?.temp_c?.toString() ?? '',
+        temperatureF: result?.current?.temp_f?.toString() ?? '',
+        isDay: result?.current?.is_day?.toString() ?? '',
+        condition: result?.current?.condition?.text ?? '',
+        windMph: result?.current?.wind_mph?.toString() ?? '',
+        windKph: result?.current?.wind_kph?.toString() ?? '',
+        windDegree: result?.current?.wind_degree?.toString() ?? '',
+        windDir: result?.current?.wind_dir?.toString() ?? '',
+        pressureMb: result?.current?.pressure_mb?.toString() ?? '',
+        pressureIn: result?.current?.pressure_in?.toString() ?? '',
+        precipMM: result?.current?.precip_mm?.toString() ?? '',
+        precipIn: result?.current?.precip_in?.toString() ?? '',
+        humidity: result?.current?.humidity?.toString() ?? '',
+        cloud: result?.current?.cloud?.toString() ?? '',
+        feelslikeC: result?.current?.feelslike_c?.toString() ?? '',
+        feelslikeF: result?.current?.feelslike_f?.toString() ?? '',
+        windchillC: result?.current?.windchill_c?.toString() ?? '',
+        windchillF: result?.current?.windchill_f?.toString() ?? '',
+        heatindexC: result?.current?.heatindex_c?.toString() ?? '',
+        heatindexF: result?.current?.heatindex_f?.toString() ?? '',
+        dewpointC: result?.current?.dewpoint_c?.toString() ?? '',
+        dewpointF: result?.current?.dewpoint_f?.toString() ?? '',
+        visKm: result?.current?.vis_km?.toString() ?? '',
+        visMiles: result?.current?.vis_miles?.toString() ?? '',
+        uv: result?.current?.uv?.toString() ?? '',
+        gustkph: result?.current?.gust_kph?.toString() ?? '',
+        gustMph: result?.current?.gust_mph?.toString() ?? '',
+        willItRain: result?.current?.will_it_rain?.toString() ?? '',
+        chanceOfRain: result?.current?.chance_of_rain?.toString() ?? '',
+        willItSnow: result?.current?.will_it_snow?.toString() ?? '',
+        chanceOfSnow: result?.current?.chance_of_snow?.toString() ?? '',
+        wetbulbC: result?.current?.wetbulb_c?.toString() ?? '',
+        wetbulbF: result?.current?.wetbulb_f?.toString() ?? '',
+        shortRad: result?.current?.short_rad?.toString() ?? '',
+        diffRad: result?.current?.diff_rad?.toString() ?? '',
+        dni: result?.current?.dni?.toString() ?? '',
+        gti: result?.current?.gti?.toString() ?? '',
+      });
 
-      this.getTemperatureC.setValue(result?.current?.temp_c.toString() ?? '');
-      this.getTemperatureF.setValue(result?.current?.temp_f.toString() ?? '');
-      this.getIsDay.setValue(result?.current?.is_day.toString() ?? '');
-      this.getCondition.setValue(result?.current?.condition?.text);
-      this.getWindMph.setValue(result?.current?.wind_mph.toString() ?? '');
-      this.getWindKph.setValue(result?.current?.wind_kph.toString() ?? '');
-      this.getWindDegree.setValue(result?.current?.wind_degree.toString() ?? '');
-      this.getWindDir.setValue(result?.current?.wind_dir.toString() ?? '');
-      this.getPressureMb.setValue(result?.current?.pressure_mb.toString() ?? '');
-      this.getPressureIn.setValue(result?.current?.pressure_in.toString() ?? '');
-      this.getPrecipMM.setValue(result?.current?.precip_mm.toString() ?? '');
-      this.getPrecipIn.setValue(result?.current?.precip_in.toString() ?? '');
-      this.getHumidity.setValue(result?.current?.humidity.toString() ?? '');
-      this.getCloud.setValue(result?.current?.cloud.toString() ?? '');
-      this.getFeelslikeC.setValue(result?.current?.feelslike_c.toString() ?? '');
-      this.getFeelslikeF.setValue(result?.current?.feelslike_f.toString() ?? '');
-      this.getWindchillC.setValue(result?.current?.windchill_c.toString() ?? '');
-      this.getWindchillF.setValue(result?.current?.windchill_f.toString() ?? '');
-      this.getHeatindexC.setValue(result?.current?.heatindex_c.toString() ?? '');
-      this.getHeatindexF.setValue(result?.current?.heatindex_f.toString() ?? '');
-      this.getDewpointC.setValue(result?.current?.dewpoint_c.toString() ?? '');
-      this.getDewpointF.setValue(result?.current?.dewpoint_f.toString() ?? '');
-      this.getVisKm.setValue(result?.current?.vis_km.toString() ?? '');
-      this.getVisMiles.setValue(result?.current?.vis_miles.toString() ?? '');
-      this.getUV.setValue(result?.current?.uv.toString() ?? '');
-      this.getGustMph.setValue(result?.current?.gust_mph.toString() ?? '');
-      this.getGustkph.setValue(result?.current?.gust_kph.toString() ?? '');
-      this.getWillItRain.setValue(result?.current.will_it_rain.toString() ?? '');
-      this.getChanceOfRain.setValue(result?.current?.chance_of_rain.toString() ?? '');
-      this.getWillItSnow.setValue(result?.current?.will_it_snow.toString() ?? '');
-      this.getChanceOfSnow.setValue(result?.current?.chance_of_snow.toString() ?? '');
-      this.getWetbulbC.setValue(result?.current?.wetbulb_c.toString() ?? '');
-      this.getWetbulbF.setValue(result?.current?.wetbulb_f.toString() ?? '');
-      this.getShortRad.setValue(result?.current?.short_rad.toString() ?? '');
-      this.getDiffRad.setValue(result?.current?.diff_rad.toString() ?? '');
-      this.getDni.setValue(result?.current?.dni.toString() ?? '');
-      this.getGti.setValue(result?.current?.gti.toString() ?? '');
     } catch (e: unknown) {
       if (e instanceof HttpErrorResponse) {
         console.error('HTTP error:', e.status, e.error?.detail ?? e.message);

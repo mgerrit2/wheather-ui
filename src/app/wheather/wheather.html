@@ -63,71 +63,77 @@
 
             <div>
               <span class="fw-semibold">Country:</span>
-              {{ getCountry.value }}
+              {{ form.controls.country.value }}
             </div>
 
             <div>
               <span class="fw-semibold">Lat:</span>
-              {{ getLat.value }}
+              {{ form.controls.lat.value | number:'1.2-2':'en-US' }}
             </div>
 
             <div>
               <span class="fw-semibold">Lon:</span>
-              {{ getLon.value }}
+              {{ form.controls.lon.value | number:'1.2-2':'en-US' }}
             </div>
 
             <div>
               <span class="fw-semibold">Timezone:</span>
-              {{ getTimezone.value }}
+              {{ form.controls.timezone.value }}
             </div>
             <hr class="my-2" />
             <div>
               <span class="fw-semibold">Temperture:</span>
-              {{ getTemperatureC.value }}@if(getTemperatureC.value !== ""){ &deg;C | }{{ getTemperatureF.value }}@if(getTemperatureF.value !== ""){ &deg;F}
+              {{ form.controls.temperatureC.value }}@if(form.controls.temperatureC.value !== ""){ &deg;C | }
+              {{ form.controls.temperatureF.value }}@if(form.controls.temperatureF.value !== ""){ &deg;F}
             </div>
             <div>
               <span class="fw-semibold">Is day:</span>
-              {{ Number(getIsDay.value) === 1 }}
+              {{ Number(form.controls.isDay.value) === 1 }}
             </div>
             <div>
               <span class="fw-semibold">Condition:</span>
-              {{ getCondition.value}}
+              {{ form.controls.condition.value}}
             </div>
             <div>
               <span class="fw-semibold">Wind:</span>
-              {{ getWindKph.value}}@if( getWindKph.value!==''){ kph | }{{ getWindMph.value}}@if( getWindMph.value!==''){ mph}
+              {{ form.controls.windKph.value}}@if( form.controls.windKph.value!==''){ kph | }
+              {{ form.controls.windMph.value}}@if( form.controls.windMph.value!==''){ mph}
             </div>
             <div>
               <span class="fw-semibold">Wind degree:</span>
-              {{ getWindDegree.value}}@if( getWindMph.value!==''){&deg;}
+              {{ form.controls.windDegree.value}}@if( form.controls.windDegree.value!==''){&deg;}
             </div>
             <div>
               <span class="fw-semibold">Wind direction:</span>
-              {{ getWindDir.value}}
+              {{ form.controls.windDir.value}}
             </div>
             <div>
               <span class="fw-semibold">Atmospheric (barometric) pressure:</span>
-              {{ getPressureMb.value}}@if( getPressureMb.value!==''){ mb | }{{ getPressureIn.value}}@if( getPressureIn.value!==''){ hPa}
+              {{ form.controls.pressureMb.value}}@if(form.controls.pressureMb.value!==''){ mb | }
+              {{ form.controls.pressureIn.value}}@if( form.controls.pressureIn.value!==''){ hPa}
             </div>
             <div>
               <span class="fw-semibold">Precipitation:</span>
-              {{ getPrecipMM.value}}@if( getPressureIn.value!==''){ mm | }{{ getPrecipIn.value}}@if( getPrecipIn.value!==''){ inch}
+              {{ form.controls.precipMM.value}}@if( form.controls.precipMM.value!==''){ mm | }
+              {{ form.controls.precipIn.value}}@if( form.controls.precipIn.value!==''){ inch}
             </div>
             <div>
               <span class="fw-semibold">Humidity:</span>
-              {{ getHumidity.value}}@if( getHumidity.value!==''){%}
+              {{ form.controls.humidity.value}}@if( form.controls.humidity.value!==''){%}
             </div>
             <div>
               <span class="fw-semibold">Cloud:</span>
-              {{ getCloud.value}}@if( getCloud.value!==''){%}
+              {{ form.controls.cloud.value}}@if( form.controls.cloud.value!==''){%}
             </div>
             <div>
               <span class="fw-semibold">Feels like:</span>
-              {{ getFeelslikeC.value}}@if( getFeelslikeC.value!==''){&deg;C | }{{ getFeelslikeF.value}}@if( getFeelslikeF.value!==''){&deg;F}
+              {{ form.controls.feelslikeC.value}}@if( form.controls.feelslikeC.value!==''){&deg;C | }
+              {{ form.controls.feelslikeF.value}}@if( form.controls.feelslikeF.value!==''){&deg;F}
             </div>
             <div>
               <span class="fw-semibold">Windchill:</span>
-              {{ getWindchillC.value}}@if( getHeatindexC.value!==''){&deg;C | }{{ getWindchillF.value}}@if( getWindchillF.value!==''){&deg;F}
+              {{ form.controls.windchillC.value}}@if( form.controls.windchillC.value!==''){&deg;C | }
+              {{ form.controls.windchillF.value}}@if( form.controls.windchillF.value!==''){&deg;F}
             </div>
             <div
               class="fw-semibold"
@@ -141,55 +147,64 @@
               matTooltipClass="tooltip-right-top"
             >
               <span class="fw-semibold">Heat index:</span>
-              {{ getHeatindexC.value}}@if( getHeatindexC.value!==''){&deg;C | }{{ getHeatindexF.value}}@if( getHeatindexF.value!==''){&deg;F}
+              {{ form.controls.heatindexC.value}}@if( form.controls.heatindexC.value!==''){&deg;C | }
+              {{ form.controls.heatindexF.value}}@if( form.controls.heatindexF.value!==''){&deg;F}
             </div>
             <div>
               <span class="fw-semibold">Dew point temperature:</span>
-              {{ getDewpointC.value}}@if( getDewpointC.value!==''){&deg;C | }{{ getDewpointF.value}}@if( getDewpointF.value!==''){&deg;F}
+              {{ form.controls.dewpointC.value}}@if( form.controls.dewpointC.value!==''){&deg;C | }
+              {{ form.controls.dewpointF.value}}@if( form.controls.dewpointF.value!==''){&deg;F}
             </div>
             <div>
               <span class="fw-semibold">Horizontal visibility:</span>
-              {{ getVisKm.value}}@if( getVisKm.value!==''){ km | }{{getVisMiles.value}}@if(getVisMiles.value !==''){ miles}
+              {{ form.controls.visKm.value}}@if( form.controls.visKm.value!==''){ km | }
+              {{ form.controls.visMiles.value}}@if(form.controls.visMiles.value !==''){ miles}
             </div>
             <div>
               <span class="fw-semibold">UV index:</span>
-              {{ getUV.value}}
+              {{ form.controls.uv.value}}
             </div>
             <div>
               <span class="fw-semibold">Maximum wind gust speed:</span>
-              {{ getGustkph.value}}@if( getGustkph.value!==''){ km | }{{getGustMph.value}}@if(getGustMph.value !==''){ miles}
+              {{ form.controls.gustkph.value}}@if( form.controls.gustkph.value!==''){ km | }
+              {{form.controls.gustMph.value}}@if(form.controls.gustMph.value !==''){ miles}
             </div>
             <div>
               <span class="fw-semibold">Will it rain:</span>
-              @if( getWillItRain.value!==''){false} @else {true}
+              @if(form.controls.willItRain.value!==''){false} @else {true}
             </div>
             <div>
               <span class="fw-semibold">Chance of rain:</span>
-              {{getChanceOfRain.value}} @if( getChanceOfRain.value!==''){%}
+              {{form.controls.chanceOfRain.value}} @if( form.controls.chanceOfRain.value!==''){%}
             </div>
             <div>
               <span class="fw-semibold">Will it snow:</span>
-              @if( getWillItSnow.value!==''){false} @else {true}
+              @if(form.controls.willItSnow.value!==''){false} @else {true}
             </div>
             <div>
               <span class="fw-semibold">Chance of snow:</span>
-              {{getChanceOfSnow.value}} @if( getChanceOfRain.value!==''){%}
+              {{form.controls.chanceOfSnow.value}} @if(form.controls.chanceOfSnow.value!==''){%}
             </div>
             <div>
               <span class="fw-semibold">Wet-bulb temperature :</span>
-              {{ getWetbulbC.value}}@if( getWetbulbC.value!==''){&deg;C | }{{ getWetbulbF.value}}@if( getWetbulbF.value!==''){&deg;F}
+              {{form.controls.wetbulbC.value}}@if(form.controls.wetbulbC.value!==''){&deg;C | }
+              {{form.controls.wetbulbF.value}}@if(form.controls.wetbulbF.value!==''){&deg;F}
             </div>
             <div>
               <span class="fw-semibold">Shortwave solar radiation:</span>
-              {{ getShortRad.value}}@if( getShortRad.value!==''){ W/m²}
+              {{form.controls.shortRad.value}}@if(form.controls.shortRad.value!==''){ W/m²}
+            </div>
+            <div>
+              <span class="fw-semibold">Diffuse solar radiation:</span>
+              {{form.controls.diffRad.value}}@if(form.controls.diffRad.value!==''){ W/m²}
             </div>
             <div>
               <span class="fw-semibold">Direct normal irradiance:</span>
-              {{ getDni.value}}@if( getDni.value!==''){ W/m²}
+              {{form.controls.dni.value}}@if(form.controls.dni.value!==''){ W/m²}
             </div>
             <div>
               <span class="fw-semibold">Global tilted irradiance:</span>
-              {{ getGti.value}}@if( getGti.value!==''){ W/m²}
+              {{form.controls.gti.value}}@if( form.controls.gti.value!==''){ W/m²}
             </div>
           </mat-expansion-panel>
         </mat-accordion>
