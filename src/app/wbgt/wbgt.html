@@ -44,7 +44,7 @@
 
       <div>
         <span class="fw-semibold">Temperature:</span>
-        {{ form.controls.temperature.value}}
+        {{ form.controls.temperature.value | number:'1.2-2':'en-US'}}
       </div>
       <div>
         <span class="fw-semibold">Type of work:</span>
