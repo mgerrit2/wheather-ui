@@ -1,1 +1,70 @@
-<p>wbgt works!</p>
+<div class="container-fluid">
+  <p>WBGT Safety Calculator</p>
+
+  <form [formGroup]="form" >
+    <div class="ms-2">
+      <div class="row">
+        <button matFab extended type="button" (click)="updateDataEvent()">
+          <mat-icon>refresh</mat-icon>
+          Update data
+        </button>
+      </div>
+
+      <div class="row my-3">
+        <mat-form-field appearance="outline" class="select-field">
+          <mat-label>Gemeente</mat-label>
+          <mat-select
+            formControlName="municipalityPostcode"
+            panelClass="select-panel"
+            (openedChange)="onSelectOpenedChange($event)"
+          >
+            <div class="select-search-wrapper"
+                 (click)="$event.stopPropagation()"
+                 (keydown)="$event.stopPropagation()"
+            >
+              <input
+                #municipalitySearchInput
+                type="text"
+                class="select-search-input"
+                placeholder="Zoek gemeente of postcode..."
+                [formControl]="municipalityFilterCtrl"
+                autocomplete="off"
+                (mousedown)="$event.stopPropagation()"
+              />
+            </div>
+
+            @for (postalcode of filteredMunicipalities; track postalcode.postcode + postalcode.mun_name_nl) {
+              <mat-option [value]="postalcode.postcode">{{ postalcode.mun_name_nl }}</mat-option>
+            } @empty {
+              <mat-option disabled>Geen resultaten</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <span class="fw-semibold">Temperature:</span>
+        {{ form.controls.temperature.value}}
+      </div>
+      <div>
+        <span class="fw-semibold">Type of work:</span>
+        {{ form.controls.typeOfWork.value}}
+      </div>
+      <div>
+        <span class="fw-semibold">Risk assessment:</span>
+        {{ form.controls.riskAssessment.value}}
+      </div>
+      <div>
+        <span class="fw-semibold">Flag color:</span>
+        {{ form.controls.flagColor.value}}
+      </div>
+      <div>
+        <span class="fw-semibold">Operational Action Plan:</span>
+        {{ form.controls.operationalActionPlan.value}}
+      </div>
+
+
+    </div>
+  </form>
+
+</div>
