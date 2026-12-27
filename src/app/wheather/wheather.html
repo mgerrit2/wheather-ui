@@ -12,35 +12,37 @@
 
       </div>
 
-      <mat-form-field appearance="outline" class="select-field">
-        <mat-label>Gemeente</mat-label>
-        <mat-select
-          formControlName="municipalityPostcode"
-          panelClass="select-panel"
-          (openedChange)="onSelectOpenedChange($event)"
-        >
-          <div class="select-search-wrapper"
-               (click)="$event.stopPropagation()"
-               (keydown)="$event.stopPropagation()"
+      <div class="row mt-3">
+        <mat-form-field appearance="outline" class="select-field">
+          <mat-label>Gemeente</mat-label>
+          <mat-select
+            formControlName="municipalityPostcode"
+            panelClass="select-panel"
+            (openedChange)="onSelectOpenedChange($event)"
           >
-            <input
-              #municipalitySearchInput
-              type="text"
-              class="select-search-input"
-              placeholder="Zoek gemeente of postcode..."
-              [formControl]="municipalityFilterCtrl"
-              autocomplete="off"
-              (mousedown)="$event.stopPropagation()"
-            />
-          </div>
+            <div class="select-search-wrapper"
+                 (click)="$event.stopPropagation()"
+                 (keydown)="$event.stopPropagation()"
+            >
+              <input
+                #municipalitySearchInput
+                type="text"
+                class="select-search-input"
+                placeholder="Zoek gemeente of postcode..."
+                [formControl]="municipalityFilterCtrl"
+                autocomplete="off"
+                (mousedown)="$event.stopPropagation()"
+              />
+            </div>
 
-          @for (postalcode of filteredMunicipalities; track postalcode.postcode + postalcode.mun_name_nl) {
-            <mat-option [value]="postalcode.postcode">{{ postalcode.mun_name_nl }}</mat-option>
-          } @empty {
-            <mat-option disabled>Geen resultaten</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+            @for (postalcode of filteredMunicipalities; track postalcode.postcode + postalcode.mun_name_nl) {
+              <mat-option [value]="postalcode.postcode">{{ postalcode.mun_name_nl }}</mat-option>
+            } @empty {
+              <mat-option disabled>Geen resultaten</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
 
       <div class="row">
         <mat-accordion>
