@@ -1,4 +1,14 @@
-import { Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -20,6 +30,7 @@ import { WbgtApiService } from '../rest/service/wbgt-api-service';
 import { WbgtParameterDTO } from '../rest/dto/wbgt/WbgtParameterDTO';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
+import { RiskTier } from '../enumerate/RiskTier';
 
 @Component({
   selector: 'app-wbgt',
@@ -42,15 +53,19 @@ import { DecimalPipe } from '@angular/common';
 export class Wbgt implements OnInit {
   private readonly belgiumMunicipalityService = inject(BelgiumMunicipalityService);
   private readonly wbgtApiSv = inject(WbgtApiService);
-
   private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild('municipalitySearchInput')
   private municipalitySearchInput?: ElementRef<HTMLInputElement>;
 
+  protected readonly flagColor = signal<string>('');
+
   selectedGemeente: string = '';
   municipalityFilterCtrl = new FormControl('', { nonNullable: true });
+
   filteredMunicipalities: BelgiumPostalCodeResponse['results'] = [];
+
+  currentImageUrl: string = '';
 
   belgiumPostalCodeResponse: BelgiumPostalCodeResponse = {
     total_count: 0,
@@ -84,7 +99,7 @@ export class Wbgt implements OnInit {
     // Sync the municipality text field and reload weather when a dropdown postcode is chosen.
     this.form.controls.municipalityPostcode.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((postcode) => {
+      .subscribe(async (postcode) => {
         const selected = this.belgiumPostalCodeResponse.results.find(
           (item) => item.postcode === postcode,
         );
@@ -92,7 +107,7 @@ export class Wbgt implements OnInit {
           this.selectedGemeente = selected.mun_name_nl;
           // Suppress valueChanges on `municipalitie` to avoid redundant/looping updates.
           this.form.controls.municipalitie.setValue(selected.mun_name_nl, { emitEvent: false });
-          void this.load();
+          await this.load();
         }
       });
 
@@ -122,7 +137,8 @@ export class Wbgt implements OnInit {
       };
 
       const result = await firstValueFrom(this.wbgtApiSv.calculate(wbgtParameterDTO));
-      // map `result` onto your form controls / component state
+
+      this.flagColor.set(result?.flag_color);
 
       this.form.patchValue({
         temperature: result?.temperature?.toString() ?? '',
@@ -193,6 +209,7 @@ export class Wbgt implements OnInit {
 
   async updateDataEvent() {
     //this.selectedGemeente = this.getMunicipalitie.value;
+
     await this.load();
   }
 
@@ -210,6 +227,23 @@ export class Wbgt implements OnInit {
     } else {
       // Emit event so the valueChanges subscription restores the full unfiltered list.
       this.municipalityFilterCtrl.setValue('', { emitEvent: true });
+    }
+  }
+
+  protected workerSrc(): string {
+    switch (this.flagColor()) {
+      case 'green':
+        return 'work-men-images/worker-or-workman-green.png';
+      case 'white':
+        return 'work-men-images/worker-or-workman-white.png';
+      case 'orange':
+        return 'work-men-images/worker-or-workman-orange.png';
+      case 'red':
+        return 'work-men-images/worker-or-workman-red.png';
+      case 'red-pulsing':
+        return 'work-men-images/worker-or-workman-red-pulsing.png';
+      default:
+        return '';
     }
   }
 }
