@@ -10,7 +10,7 @@
         </button>
       </div>
 
-      <div class="row my-3">
+      <div class="row mt-3">
         <mat-form-field appearance="outline" class="select-field">
           <mat-label>Gemeente</mat-label>
           <mat-select
@@ -62,7 +62,11 @@
         <span class="fw-semibold">Operational Action Plan:</span>
         {{ form.controls.operationalActionPlan.value}}
       </div>
-
+      @if(workerSrc() !== ''){
+        <div class="d-flex justify-content-center mt-5">
+          <img  style="height: 70px" [src]="workerSrc()" alt="Description of the worker" />
+        </div>
+      }
 
     </div>
   </form>
