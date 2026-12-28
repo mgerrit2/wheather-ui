@@ -60,7 +60,7 @@ export class Wheather implements OnInit {
   };
 
   form = new FormGroup({
-    municipalitie: new FormControl('diepenbeek', {
+    municipalitie: new FormControl('', {
       nonNullable: true,
       validators: [Validators.minLength(2), Validators.maxLength(100)],
     }),
@@ -115,8 +115,6 @@ export class Wheather implements OnInit {
    * Subscriptions are automatically cleaned up when the component is destroyed.
    */
   async ngOnInit() {
-    // Seed the initial query municipality from the form control before the first fetch.
-    this.selectedGemeente = this.getMunicipalitie.value;
 
     // Fetch initial weather data and populate the municipality dropdown list.
     await this.load();
@@ -227,56 +225,60 @@ export class Wheather implements OnInit {
 
   async load(): Promise<void> {
     try {
-      const result = await firstValueFrom(
-        this.weatherService.getCurrentWeather(this.selectedGemeente),
-      );
 
-      this.form.patchValue({
-        country: result?.location?.country ?? '',
-        lat: result?.location?.lat?.toString() ?? '',
-        lon: result?.location?.lon?.toString() ?? '',
-        timezone: result?.location?.tz_id ?? '',
-        temperatureC: result?.current?.temp_c?.toString() ?? '',
-        temperatureF: result?.current?.temp_f?.toString() ?? '',
-        isDay: result?.current?.is_day?.toString() ?? '',
-        condition: result?.current?.condition?.text ?? '',
-        windMph: result?.current?.wind_mph?.toString() ?? '',
-        windKph: result?.current?.wind_kph?.toString() ?? '',
-        windDegree: result?.current?.wind_degree?.toString() ?? '',
-        windDir: result?.current?.wind_dir?.toString() ?? '',
-        pressureMb: result?.current?.pressure_mb?.toString() ?? '',
-        pressureIn: result?.current?.pressure_in?.toString() ?? '',
-        precipMM: result?.current?.precip_mm?.toString() ?? '',
-        precipIn: result?.current?.precip_in?.toString() ?? '',
-        humidity: result?.current?.humidity?.toString() ?? '',
-        cloud: result?.current?.cloud?.toString() ?? '',
-        feelslikeC: result?.current?.feelslike_c?.toString() ?? '',
-        feelslikeF: result?.current?.feelslike_f?.toString() ?? '',
-        windchillC: result?.current?.windchill_c?.toString() ?? '',
-        windchillF: result?.current?.windchill_f?.toString() ?? '',
-        heatindexC: result?.current?.heatindex_c?.toString() ?? '',
-        heatindexF: result?.current?.heatindex_f?.toString() ?? '',
-        dewpointC: result?.current?.dewpoint_c?.toString() ?? '',
-        dewpointF: result?.current?.dewpoint_f?.toString() ?? '',
-        visKm: result?.current?.vis_km?.toString() ?? '',
-        visMiles: result?.current?.vis_miles?.toString() ?? '',
-        uv: result?.current?.uv?.toString() ?? '',
-        gustkph: result?.current?.gust_kph?.toString() ?? '',
-        gustMph: result?.current?.gust_mph?.toString() ?? '',
-        willItRain: result?.current?.will_it_rain?.toString() ?? '',
-        chanceOfRain: result?.current?.chance_of_rain?.toString() ?? '',
-        willItSnow: result?.current?.will_it_snow?.toString() ?? '',
-        chanceOfSnow: result?.current?.chance_of_snow?.toString() ?? '',
-        wetbulbC: result?.current?.wetbulb_c?.toString() ?? '',
-        wetbulbF: result?.current?.wetbulb_f?.toString() ?? '',
-        shortRad: result?.current?.short_rad?.toString() ?? '',
-        diffRad: result?.current?.diff_rad?.toString() ?? '',
-        dni: result?.current?.dni?.toString() ?? '',
-        gti: result?.current?.gti?.toString() ?? '',
-      });
+      if(this.selectedGemeente !== ''){
+        const result = await firstValueFrom(
+          this.weatherService.getCurrentWeather(this.selectedGemeente),
+        );
+
+        this.form.patchValue({
+          country: result?.location?.country ?? '',
+          lat: result?.location?.lat?.toString() ?? '',
+          lon: result?.location?.lon?.toString() ?? '',
+          timezone: result?.location?.tz_id ?? '',
+          temperatureC: result?.current?.temp_c?.toString() ?? '',
+          temperatureF: result?.current?.temp_f?.toString() ?? '',
+          isDay: result?.current?.is_day?.toString() ?? '',
+          condition: result?.current?.condition?.text ?? '',
+          windMph: result?.current?.wind_mph?.toString() ?? '',
+          windKph: result?.current?.wind_kph?.toString() ?? '',
+          windDegree: result?.current?.wind_degree?.toString() ?? '',
+          windDir: result?.current?.wind_dir?.toString() ?? '',
+          pressureMb: result?.current?.pressure_mb?.toString() ?? '',
+          pressureIn: result?.current?.pressure_in?.toString() ?? '',
+          precipMM: result?.current?.precip_mm?.toString() ?? '',
+          precipIn: result?.current?.precip_in?.toString() ?? '',
+          humidity: result?.current?.humidity?.toString() ?? '',
+          cloud: result?.current?.cloud?.toString() ?? '',
+          feelslikeC: result?.current?.feelslike_c?.toString() ?? '',
+          feelslikeF: result?.current?.feelslike_f?.toString() ?? '',
+          windchillC: result?.current?.windchill_c?.toString() ?? '',
+          windchillF: result?.current?.windchill_f?.toString() ?? '',
+          heatindexC: result?.current?.heatindex_c?.toString() ?? '',
+          heatindexF: result?.current?.heatindex_f?.toString() ?? '',
+          dewpointC: result?.current?.dewpoint_c?.toString() ?? '',
+          dewpointF: result?.current?.dewpoint_f?.toString() ?? '',
+          visKm: result?.current?.vis_km?.toString() ?? '',
+          visMiles: result?.current?.vis_miles?.toString() ?? '',
+          uv: result?.current?.uv?.toString() ?? '',
+          gustkph: result?.current?.gust_kph?.toString() ?? '',
+          gustMph: result?.current?.gust_mph?.toString() ?? '',
+          willItRain: result?.current?.will_it_rain?.toString() ?? '',
+          chanceOfRain: result?.current?.chance_of_rain?.toString() ?? '',
+          willItSnow: result?.current?.will_it_snow?.toString() ?? '',
+          chanceOfSnow: result?.current?.chance_of_snow?.toString() ?? '',
+          wetbulbC: result?.current?.wetbulb_c?.toString() ?? '',
+          wetbulbF: result?.current?.wetbulb_f?.toString() ?? '',
+          shortRad: result?.current?.short_rad?.toString() ?? '',
+          diffRad: result?.current?.diff_rad?.toString() ?? '',
+          dni: result?.current?.dni?.toString() ?? '',
+          gti: result?.current?.gti?.toString() ?? '',
+        });
+      }
 
     } catch (e: unknown) {
       if (e instanceof HttpErrorResponse) {
+
         console.error('HTTP error:', e.status, e.error?.detail ?? e.message);
       } else if (e instanceof Error) {
         console.error('Error:', e.message);
