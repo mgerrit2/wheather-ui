@@ -1,12 +1,14 @@
-import { Component, signal, ViewChild, inject } from '@angular/core';
+import { Component, signal, ViewChild, inject, PLATFORM_ID } from '@angular/core';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterOutlet } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
+import { AppAboutDialog } from './help/app-about-dialog/app-about-dialog';
 
-export type MenuAction =
-  'new' | 'open' | 'undo' | 'redo' | 'cut' | 'copy' | 'paste' | 'refresh' | 'compact' | 'about';
+export type MenuAction = 'weatherData' | 'wbgt' | 'refresh' | 'compact' | 'about';
 
 interface MenuSubItem {
   label: string;
@@ -17,6 +19,8 @@ interface MenuSubItem {
 
 interface MenuEntry {
   label: string;
+  action?: MenuAction;
+  icon?: string;
   children?: MenuSubItem[];
 }
 
@@ -27,11 +31,13 @@ interface MenuEntry {
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('wheather-ui');
+  protected readonly title = signal('Wheather UI');
 
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 
   private readonly router = inject(Router);
+
+  private readonly dialog = inject(MatDialog);
 
   activeSubmenu: MenuSubItem[] = [];
 
@@ -43,83 +49,73 @@ export class App {
 
   readonly menuItems: MenuEntry[] = [
     {
-      label: 'Data',
-      children: [
-        { label: 'Wheather Data', action: 'WheatherData', icon: 'cloud' },
-        { label: 'Wbgt', action: 'wbgt', icon: 'device_thermostat' },
-      ],
+      label: 'Weather Data',
+      action: 'weatherData',
+      icon: 'cloud',
     },
     {
-      label: 'Edit',
-      children: [
-        { label: 'Undo', action: 'undo', icon: 'undo' },
-        { label: 'Redo', action: 'redo', icon: 'redo', dividerAfter: true },
-        { label: 'Cut', action: 'cut', icon: 'content_cut' },
-        { label: 'Copy', action: 'copy', icon: 'content_copy' },
-        { label: 'Paste', action: 'paste', icon: 'content_paste' },
-      ],
-    },
-    {
-      label: 'View',
-      children: [
-        { label: 'Refresh', action: 'refresh', icon: 'refresh' },
-        { label: 'Compact mode', action: 'compact', icon: 'density_small' },
-      ],
+      label: 'Wbgt',
+      action: 'wbgt',
+      icon: 'device_thermostat',
     },
     {
       label: 'Help',
-      children: [{ label: 'About', action: 'about', icon: 'info' }],
+      children: [
+        { label: 'About', action: 'about', icon: 'info' }
+      ],
     },
   ];
 
-  onSelect(sub: MenuSubItem): void {
-    this.lastAction.set(sub.action);
-    console.log('Selected:', sub.action);
+  onSelect(item: MenuEntry | MenuSubItem): void {
+    if (!item.action) {
+      return;
+    }
 
-    switch (sub.action) {
-      case 'WheatherData':
-        this.statusMessage.set('Opened WheatherData.');
+    this.lastAction.set(item.action);
+    console.log('Selected:', item.action);
+
+    switch (item.action) {
+      case 'weatherData':
+        this.statusMessage.set(`${this.title()} — Wheather data`);
         void this.router.navigate(['/wheather']);
         break;
+
       case 'wbgt':
-        this.statusMessage.set('Opening via menu trigger...');
+        this.statusMessage.set(`${this.title()} — WBGT Safety Calculator`);
         void this.router.navigate(['/wbgt']);
         break;
 
-      case 'undo':
-        this.statusMessage.set('Undo requested.');
-        break;
-
-      case 'redo':
-        this.statusMessage.set('Redo requested.');
-        break;
-
-      case 'cut':
-      case 'copy':
-      case 'paste':
-        this.statusMessage.set(`Clipboard action: ${sub.label}.`);
-        break;
-
-      case 'refresh':
-        this.statusMessage.set('Refreshing weather data...');
-        // TODO: call your weather service refresh method here
-        break;
-
-      case 'compact': {
-        const next = !this.compactMode();
-        this.compactMode.set(next);
-        this.statusMessage.set(`Compact mode ${next ? 'enabled' : 'disabled'}.`);
-        break;
-      }
-
       case 'about':
-        this.showAboutDialog.set(true);
-        this.statusMessage.set(`${this.title()} — Angular Material Menubar`);
+        this.dialog.open(AppAboutDialog, {
+          width: '320px',
+          disableClose: false,
+        });
         break;
     }
   }
 
-  someMethod() {
-    this.trigger?.openMenu();
+  /**
+   * Resolves the correct image path relative to the application's base-href.
+   */
+  getFullImageUrl(path: any): any {
+    // 1. Handle null, undefined, or empty values
+    if (!path) {
+      return 'profile.jpg';
+    }
+
+    // 2. Check if it's an Angular SafeUrl object
+    // If it's not a string, it's likely already sanitized, so return it directly.
+    if (typeof path !== 'string') {
+      return path;
+    }
+
+    // 3. Now we know path is a string, we can safely use .startsWith
+    if (path.startsWith('http') || path.startsWith('data:')) {
+      return path;
+    }
+
+    // 4. Remove any leading slash to keep it relative
+    return path.startsWith('/') ? path.substring(1) : path;
   }
 }
+
