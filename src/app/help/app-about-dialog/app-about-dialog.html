@@ -1,0 +1,28 @@
+<mat-dialog-content class="about-content">
+  <mat-icon class="about-badge" aria-hidden="true">badge</mat-icon>
+
+  <p><strong>Version:</strong> 1.0.0</p>
+
+  <p class="designer-row">
+    <mat-icon inline aria-hidden="true">person</mat-icon>
+    <strong>Designer:</strong> Gerrits Marc
+  </p>
+
+  <div class="flag-wrap">
+    <img
+      [src]="flagUrl"
+      alt="Flag of Diepenbeek"
+      width="70"
+      height="50"
+    />
+  </div>
+
+  <mat-divider />
+  <p class="copyright">© 2026 G-Science AI</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" class="close-btn" (click)="close()">
+    Close
+  </button>
+</mat-dialog-actions>

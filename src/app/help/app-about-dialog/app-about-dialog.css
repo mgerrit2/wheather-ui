@@ -1,0 +1,67 @@
+/*region dialog styling*/
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 260px;
+  text-align: center;
+}
+
+.about-badge {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--mat-sys-primary, #1976d2);
+}
+
+.designer-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.flag-wrap {
+  margin: 0.25rem 0;
+}
+
+.flag-wrap img {
+  display: block;
+  margin: 0 auto;
+}
+
+mat-divider {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.copyright {
+  font-size: 0.875rem;
+  opacity: 0.75;
+  margin: 0;
+}
+/*endregion*/
+
+
+/*region close button styling*/
+:host ::ng-deep .close-btn.mat-mdc-button-base {
+  --mdc-outlined-button-container-shape: 8px;
+  --mdc-outlined-button-label-text-color: #111827;
+  --mdc-outlined-button-outline-color: #111827;
+  --mat-button-state-layer-color: #111827;
+  --mat-button-ripple-color: rgba(17, 24, 39, 0.14);
+
+  background-color: #ffffff;
+  color: #111827;
+  border: 1.5px solid #111827;
+  opacity: 1;
+  font-weight: 600;
+}
+
+:host ::ng-deep .close-btn.mat-mdc-button-base:hover,
+:host ::ng-deep .close-btn.mat-mdc-button-base:focus-visible {
+  background-color: #f3f4f6;
+  border-color: #000000;
+  color: #000000;
+}
+/*endregion*/
