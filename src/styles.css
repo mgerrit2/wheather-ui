@@ -51,6 +51,11 @@ body {
   width: 240px;
 }
 
+.select-field .mat-mdc-select-arrow-wrapper,
+.municipality-field .mat-mdc-select-arrow-wrapper {
+  transform: translateX(-10px);
+}
+
 /* Give the text & arrow breathing room inside the outline */
 .municipality-field .mat-mdc-form-field-infix {
   padding-left: 12px !important;
