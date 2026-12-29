@@ -1,10 +1,9 @@
-import { Component, signal, ViewChild, inject, PLATFORM_ID } from '@angular/core';
+import { Component, signal, ViewChild, inject} from '@angular/core';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterOutlet } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { AppAboutDialog } from './help/app-about-dialog/app-about-dialog';
 
