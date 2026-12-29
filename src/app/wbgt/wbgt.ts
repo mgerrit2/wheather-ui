@@ -1,10 +1,8 @@
 import {
   Component,
-  computed,
   DestroyRef,
   ElementRef,
   inject,
-  input,
   OnInit,
   signal,
   ViewChild,
@@ -30,7 +28,6 @@ import { WbgtApiService } from '../rest/service/wbgt-api-service';
 import { WbgtParameterDTO } from '../rest/dto/wbgt/WbgtParameterDTO';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
-import { RiskTier } from '../enumerate/RiskTier';
 
 @Component({
   selector: 'app-wbgt',
