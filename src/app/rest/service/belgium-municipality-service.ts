@@ -45,21 +45,28 @@ export class BelgiumMunicipalityService {
 
   private extractProblemDetail(error: HttpErrorResponse): ProblemDetailResponse {
     const rawBody = error.error;
+    const fallbackStatus = error.status;
+    const fallbackMessage = fallbackStatus ? `Request failed with status ${fallbackStatus}` : 'Request failed';
 
     if (rawBody && typeof rawBody === 'object' && !Array.isArray(rawBody)) {
       const body = rawBody as Partial<ProblemDetailResponse>;
+      const status = body.status ?? fallbackStatus;
+      const statusMessage = status ? `Request failed with status ${status}` : 'Request failed';
+
       return {
         type: body.type,
-        title: body.title ?? (error.statusText || 'Request failed'),
-        status: body.status ?? error.status,
-        detail: body.detail ?? error.message,
+        title: body.title ?? (status ? `HTTP ${status}` : 'Request failed'),
+        status,
+        detail: body.detail ?? statusMessage,
       };
     }
 
+    const rawDetail = typeof rawBody === 'string' ? rawBody.trim() : '';
+
     return {
-      title: error.statusText || 'Request failed',
-      status: error.status,
-      detail: typeof rawBody === 'string' && rawBody.trim() ? rawBody : error.message,
+      title: fallbackStatus ? `HTTP ${fallbackStatus}` : 'Request failed',
+      status: fallbackStatus,
+      detail: rawDetail || fallbackMessage,
     };
   }
 }
