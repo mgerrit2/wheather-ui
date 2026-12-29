@@ -48,7 +48,7 @@ export class Wheather implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild('municipalitySearchInput')
-  private municipalitySearchInput?: ElementRef<HTMLInputElement>;
+  private readonly municipalitySearchInput?: ElementRef<HTMLInputElement>;
 
   selectedGemeente: string = '';
   municipalityFilterCtrl = new FormControl('', { nonNullable: true });
