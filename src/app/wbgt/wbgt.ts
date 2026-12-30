@@ -53,7 +53,7 @@ export class Wbgt implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild('municipalitySearchInput')
-  private municipalitySearchInput?: ElementRef<HTMLInputElement>;
+  private readonly municipalitySearchInput?: ElementRef<HTMLInputElement>;
 
   protected readonly flagColor = signal<string>('');
 
@@ -82,30 +82,35 @@ export class Wbgt implements OnInit {
     operationalActionPlan: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
   });
 
+  ngOnInit(): void {
+    void this.init();
+  }
+
   /**
    * Initializes the component state, loads initial weather and municipality data,
    * and sets up reactive subscriptions for postcode selection and dropdown filtering.
    *
    * Subscriptions are automatically cleaned up when the component is destroyed.
    */
-  async ngOnInit() {
+  private async init(): Promise<void> {
     // Fetch initial weather data and populate the municipality dropdown list.
-    //await this.load();
     await this.loadMunicipality();
 
     // Sync the municipality text field and reload weather when a dropdown postcode is chosen.
     this.form.controls.municipalityPostcode.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(async (postcode) => {
+      .subscribe((postcode) => {
         const selected = this.belgiumPostalCodeResponse.results.find(
           (item) => item.postcode === postcode,
         );
-        if (selected) {
-          this.selectedGemeente = selected.mun_name_nl;
-          // Suppress valueChanges on `municipalitie` to avoid redundant/looping updates.
-          this.form.controls.municipalitie.setValue(selected.mun_name_nl, { emitEvent: false });
-          await this.load();
+        if (!selected) {
+          return;
         }
+
+        this.selectedGemeente = selected.mun_name_nl;
+        // Suppress valueChanges on `municipalitie` to avoid redundant/looping updates.
+        this.form.controls.municipalitie.setValue(selected.mun_name_nl, { emitEvent: false });
+        void this.load();
       });
 
     // Filter the municipality options case-insensitively by Dutch name or postal code.
