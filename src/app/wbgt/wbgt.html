@@ -21,10 +21,7 @@
             (opened)="onSelectOpened()"
             (closed)="onSelectClosed()"
           >
-            <div class="select-search-wrapper"
-                 (click)="$event.stopPropagation()"
-                 (keydown)="$event.stopPropagation()"
-            >
+            <div class="select-search-wrapper">
               <input
                 #municipalitySearchInput
                 type="text"
@@ -33,7 +30,9 @@
                 aria-label="Zoek gemeente of postcode"
                 [formControl]="municipalityFilterCtrl"
                 autocomplete="off"
+                (click)="$event.stopPropagation()"
                 (mousedown)="$event.stopPropagation()"
+                (keydown)="$event.stopPropagation()"
               />
             </div>
 

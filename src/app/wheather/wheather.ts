@@ -50,7 +50,7 @@ export class Wheather implements OnInit {
   @ViewChild('municipalitySearchInput')
   private readonly municipalitySearchInput?: ElementRef<HTMLInputElement>;
 
-  selectedGemeente: string = '';
+  selectedGemeente = '';
   municipalityFilterCtrl = new FormControl('', { nonNullable: true });
   filteredMunicipalities: BelgiumPostalCodeResponse['results'] = [];
 

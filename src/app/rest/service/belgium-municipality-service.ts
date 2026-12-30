@@ -23,7 +23,7 @@ export class BelgiumMunicipalityService {
 
   private buildParams(filters: MunicipalityFilterParams): HttpParams {
     let params = new HttpParams();
-    const entries: Array<[keyof MunicipalityFilterParams, string | null | undefined]> = [
+    const entries: [keyof MunicipalityFilterParams, string | null | undefined][] = [
       ['province', filters.province],
       ['code', filters.code],
       ['name', filters.name],

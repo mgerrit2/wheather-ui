@@ -57,12 +57,10 @@ export class Wbgt implements OnInit {
 
   protected readonly flagColor = signal<string>('');
 
-  selectedGemeente: string = '';
+  selectedGemeente = '';
   municipalityFilterCtrl = new FormControl('', { nonNullable: true });
 
   filteredMunicipalities: BelgiumPostalCodeResponse['results'] = [];
-
-  currentImageUrl: string = '';
 
   belgiumPostalCodeResponse: BelgiumPostalCodeResponse = {
     total_count: 0,

@@ -59,9 +59,7 @@ export class App {
     },
     {
       label: 'Help',
-      children: [
-        { label: 'About', action: 'about', icon: 'info' }
-      ],
+      children: [{ label: 'About', action: 'about', icon: 'info' }],
     },
   ];
 
@@ -92,29 +90,4 @@ export class App {
         break;
     }
   }
-
-  /**
-   * Resolves the correct image path relative to the application's base-href.
-   */
-  getFullImageUrl(path: any): any {
-    // 1. Handle null, undefined, or empty values
-    if (!path) {
-      return 'profile.jpg';
-    }
-
-    // 2. Check if it's an Angular SafeUrl object
-    // If it's not a string, it's likely already sanitized, so return it directly.
-    if (typeof path !== 'string') {
-      return path;
-    }
-
-    // 3. Now we know path is a string, we can safely use .startsWith
-    if (path.startsWith('http') || path.startsWith('data:')) {
-      return path;
-    }
-
-    // 4. Remove any leading slash to keep it relative
-    return path.startsWith('/') ? path.substring(1) : path;
-  }
 }
-
