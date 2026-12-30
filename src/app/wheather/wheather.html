@@ -30,8 +30,10 @@
                 type="text"
                 class="select-search-input"
                 placeholder="Zoek gemeente of postcode..."
+                aria-label="Zoek gemeente of postcode"
                 [formControl]="municipalityFilterCtrl"
                 autocomplete="off"
+
                 (mousedown)="$event.stopPropagation()"
               />
             </div>
