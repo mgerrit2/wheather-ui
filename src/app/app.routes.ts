@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
 import { Wheather } from './wheather/wheather';
-import { Home } from './home/home'
+import { Home } from './home/home';
 import { Wbgt } from './wbgt/wbgt';
-
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },

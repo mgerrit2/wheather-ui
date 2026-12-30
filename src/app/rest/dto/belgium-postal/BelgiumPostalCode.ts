@@ -4,5 +4,3 @@ export interface BelgiumPostalCode {
   mun_name_nl: string;
   prov_name_nl: string;
 }
-
-

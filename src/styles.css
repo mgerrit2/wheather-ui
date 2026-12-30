@@ -3,8 +3,8 @@ body {
   margin: 0;
   padding: 0;
   background-color: #09090b; /* background color*/
-  color: #e4e4e7;/* text color*/
-}/* You can add global styles to this file, and also import other style files */
+  color: #e4e4e7; /* text color*/
+} /* You can add global styles to this file, and also import other style files */
 
 /*region tooltip*/
 .tooltip-right-top {
@@ -14,11 +14,10 @@ body {
 .tooltip-right-top .mdc-tooltip__surface {
   white-space: pre-line;
   max-width: 600px;
-  line-height: 1.0; /* Tighter line spacing (default is ~1.5) */
+  line-height: 1; /* Tighter line spacing (default is ~1.5) */
   padding: 6px 10px; /* Slightly more compact box */
 }
 /*endregion*/
-
 
 /*region make select component get a background*/
 

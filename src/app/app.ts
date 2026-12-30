@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, inject} from '@angular/core';
+import { Component, signal, ViewChild, inject } from '@angular/core';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';

@@ -46,7 +46,9 @@ export class BelgiumMunicipalityService {
   private extractProblemDetail(error: HttpErrorResponse): ProblemDetailResponse {
     const rawBody = error.error;
     const fallbackStatus = error.status;
-    const fallbackMessage = fallbackStatus ? `Request failed with status ${fallbackStatus}` : 'Request failed';
+    const fallbackMessage = fallbackStatus
+      ? `Request failed with status ${fallbackStatus}`
+      : 'Request failed';
 
     if (rawBody && typeof rawBody === 'object' && !Array.isArray(rawBody)) {
       const body = rawBody as Partial<ProblemDetailResponse>;

@@ -42,7 +42,6 @@ mat-divider {
 }
 /*endregion*/
 
-
 /*region close button styling*/
 :host ::ng-deep .close-btn.mat-mdc-button-base {
   --mdc-outlined-button-container-shape: 8px;

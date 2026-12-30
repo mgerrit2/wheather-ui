@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
-import { CurrentWeatherResponse} from '../dto/CurrentWeatherResponse';
+import { CurrentWeatherResponse } from '../dto/CurrentWeatherResponse';
 import { ProblemDetailResponse } from '../dto/ProblemDetailResponse';
 import { environment } from '../../../environments/environment';
 
@@ -18,7 +18,7 @@ export class WeatherService {
     const params = new HttpParams().set('city', trimmed);
 
     return this.http
-      .get<CurrentWeatherResponse>(environment.apiUrl+ this.url, { params })
+      .get<CurrentWeatherResponse>(environment.apiUrl + this.url, { params })
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 

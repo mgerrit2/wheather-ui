@@ -3,4 +3,3 @@ export interface MunicipalityFilterParams {
   code?: string | null;
   name?: string | null;
 }
-

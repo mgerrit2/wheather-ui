@@ -17,11 +17,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSelectModule } from '@angular/material/select';
-import {BelgiumPostalCodeResponse} from "../rest/dto/belgium-postal/BelgiumPostalCodeResponse"
+import { BelgiumPostalCodeResponse } from '../rest/dto/belgium-postal/BelgiumPostalCodeResponse';
 import { BelgiumMunicipalityService } from '../rest/service/belgium-municipality-service';
-import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/MunicipalityFilterParams'
+import { MunicipalityFilterParams } from '../rest/dto/belgium-postal/MunicipalityFilterParams';
 import { DecimalPipe } from '@angular/common';
-
 
 @Component({
   selector: 'app-wheather',

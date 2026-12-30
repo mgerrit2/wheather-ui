@@ -12,12 +12,7 @@
   </div>
 }
 <header class="top-menubar-wrap">
-  <nav
-    class="menubar"
-    [class.menubar--compact]="compactMode()"
-    aria-label="Main menu"
-  >
-
+  <nav class="menubar" [class.menubar--compact]="compactMode()" aria-label="Main menu">
     @for (item of menuItems; track item.label) {
       @if (item.children?.length) {
         <button
@@ -33,11 +28,7 @@
           <mat-icon class="chevron">expand_more</mat-icon>
         </button>
       } @else {
-        <button
-          type="button"
-          class="menubar-trigger"
-          (click)="onSelect(item)"
-        >
+        <button type="button" class="menubar-trigger" (click)="onSelect(item)">
           @if (item.icon) {
             <mat-icon>{{ item.icon }}</mat-icon>
           }
@@ -48,7 +39,6 @@
   </nav>
 </header>
 <mat-menu #dropdownMenu="matMenu" class="menubar-panel">
-
   @for (sub of activeSubmenu; track sub.label) {
     <button mat-menu-item (click)="onSelect(sub)">
       @if (sub.icon) {
@@ -69,6 +59,5 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
 
 <router-outlet />
