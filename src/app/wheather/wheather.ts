@@ -114,8 +114,11 @@ export class Wheather implements OnInit {
    *
    * Subscriptions are automatically cleaned up when the component is destroyed.
    */
-  async ngOnInit() {
+  ngOnInit() {
+    void this.init();
+  }
 
+  async init(){
     // Fetch initial weather data and populate the municipality dropdown list.
     await this.load();
     await this.loadMunicipality();
