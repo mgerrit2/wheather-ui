@@ -18,7 +18,8 @@
           <mat-select
             formControlName="municipalityPostcode"
             panelClass="select-panel"
-            (openedChange)="onSelectOpenedChange($event)"
+            (opened)="onSelectOpened()"
+            (closed)="onSelectClosed()"
           >
             <div class="select-search-wrapper"
                  (click)="$event.stopPropagation()"

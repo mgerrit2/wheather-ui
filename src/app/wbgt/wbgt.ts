@@ -216,20 +216,26 @@ export class Wbgt implements OnInit {
   }
 
   /**
-   * Handles open/close state changes for the municipality select dropdown.
-   * Automatically focuses the search input when opened, and resets the filter
-   * when closed so the full list is available on the next open.
+   * Handles side effects when the municipality select dropdown opens.
    *
-   * @param opened `true` when the dropdown panel opens; `false` when it closes.
+   * Focuses the search input after a zero-delay timeout so the CDK overlay has
+   * mounted the input element into the DOM.
    */
-  onSelectOpenedChange(opened: boolean) {
-    if (opened) {
-      // Defer focus until the CDK overlay finishes rendering the input into the DOM.
-      setTimeout(() => this.municipalitySearchInput?.nativeElement.focus(), 0);
-    } else {
-      // Emit event so the valueChanges subscription restores the full unfiltered list.
-      this.municipalityFilterCtrl.setValue('', { emitEvent: true });
-    }
+  onSelectOpened() {
+    // Defer focus until the CDK overlay finishes rendering the input into the DOM.
+    setTimeout(() => this.municipalitySearchInput?.nativeElement.focus(), 0);
+  }
+
+  /**
+   * Handles side effects when the municipality select dropdown closes.
+   *
+   * Resets the filter control to an empty string with `emitEvent: true` so the
+   * `valueChanges` subscription restores the full unfiltered municipality list
+   * before the next time the dropdown opens.
+   */
+  onSelectClosed() {
+    // Emit event so the valueChanges subscription restores the full unfiltered list.
+    this.municipalityFilterCtrl.setValue('', { emitEvent: true });
   }
 
   protected workerSrc(): string {

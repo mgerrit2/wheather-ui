@@ -118,7 +118,7 @@ export class Wheather implements OnInit {
     void this.init();
   }
 
-  async init(){
+  async init() {
     // Fetch initial weather data and populate the municipality dropdown list.
     await this.load();
     await this.loadMunicipality();
@@ -205,20 +205,26 @@ export class Wheather implements OnInit {
   }
 
   /**
-   * Handles open/close state changes for the municipality select dropdown.
-   * Automatically focuses the search input when opened, and resets the filter
-   * when closed so the full list is available on the next open.
+   * Handles side effects when the municipality select dropdown opens.
    *
-   * @param opened `true` when the dropdown panel opens; `false` when it closes.
+   * Focuses the search input after a zero-delay timeout so the CDK overlay has
+   * mounted the input element into the DOM.
    */
-  onSelectOpenedChange(opened: boolean) {
-    if (opened) {
-      // Defer focus until the CDK overlay finishes rendering the input into the DOM.
-      setTimeout(() => this.municipalitySearchInput?.nativeElement.focus(), 0);
-    } else {
-      // Emit event so the valueChanges subscription restores the full unfiltered list.
-      this.municipalityFilterCtrl.setValue('', { emitEvent: true });
-    }
+  onSelectOpened() {
+    // Defer focus until the CDK overlay finishes rendering the input into the DOM.
+    setTimeout(() => this.municipalitySearchInput?.nativeElement.focus(), 0);
+  }
+
+  /**
+   * Handles side effects when the municipality select dropdown closes.
+   *
+   * Resets the filter control to an empty string with `emitEvent: true` so the
+   * `valueChanges` subscription restores the full unfiltered municipality list
+   * before the next time the dropdown opens.
+   */
+  onSelectClosed() {
+    // Emit event so the valueChanges subscription restores the full unfiltered list.
+    this.municipalityFilterCtrl.setValue('', { emitEvent: true });
   }
 
   async updateDataEvent() {
@@ -228,8 +234,7 @@ export class Wheather implements OnInit {
 
   async load(): Promise<void> {
     try {
-
-      if(this.selectedGemeente !== ''){
+      if (this.selectedGemeente !== '') {
         const result = await firstValueFrom(
           this.weatherService.getCurrentWeather(this.selectedGemeente),
         );
@@ -278,10 +283,8 @@ export class Wheather implements OnInit {
           gti: result?.current?.gti?.toString() ?? '',
         });
       }
-
     } catch (e: unknown) {
       if (e instanceof HttpErrorResponse) {
-
         console.error('HTTP error:', e.status, e.error?.detail ?? e.message);
       } else if (e instanceof Error) {
         console.error('Error:', e.message);
