@@ -14,6 +14,10 @@ RUN npm run build -- --configuration production --base-href /
 # Stage 2: Serve de app met Nginx
 FROM nginx:alpine
 
+# Run OS security upgrades as root before dropping privileges
+RUN apk update && apk upgrade --no-cache \
+    && rm -rf /var/cache/apk/*
+
 # Verwijder eventuele restanten van de standaard Nginx pagina
 RUN rm -rf /usr/share/nginx/html/*
 
