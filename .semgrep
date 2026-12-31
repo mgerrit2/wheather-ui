@@ -1,0 +1,79 @@
+rules:
+  # --- TypeScript / Angular security ---
+  - id: angular-bypass-security-trust
+    languages: [ts]
+    severity: WARNING
+    message: >
+      Avoid DomSanitizer bypassSecurityTrust* unless the value is strictly
+      validated or sanitized and documented.
+    pattern-either:
+      - pattern: $S.bypassSecurityTrustHtml(...)
+      - pattern: $S.bypassSecurityTrustScript(...)
+      - pattern: $S.bypassSecurityTrustStyle(...)
+      - pattern: $S.bypassSecurityTrustUrl(...)
+      - pattern: $S.bypassSecurityTrustResourceUrl(...)
+
+  - id: angular-sanitize-security-context-none
+    languages: [ts]
+    severity: ERROR
+    message: >
+      DomSanitizer.sanitize(..., SecurityContext.NONE) disables sanitization.
+    pattern: $S.sanitize(SecurityContext.NONE, ...)
+
+  # --- Angular HTML templates ---
+  - id: angular-inner-html-binding
+    languages: [html]
+    severity: WARNING
+    message: >
+      Review [innerHTML] bindings to confirm markup is trusted or sanitized.
+    pattern: <$TAG ... [innerHTML]="..." ...>
+
+  - id: angular-template-inline-javascript-url
+    languages: [html]
+    severity: ERROR
+    message: >
+      Avoid javascript: URIs in template bindings or href attributes.
+    pattern-either:
+      - pattern: <$TAG ... href="javascript:..." ...>
+      - pattern: <$TAG ... [href]="'javascript:...'" ...>
+
+  # --- Dockerfile ---
+  - id: dockerfile-missing-non-root-user
+    languages: [dockerfile]
+    severity: WARNING
+    message: >
+      Ensure a final runtime stage sets a non-root USER instruction.
+    pattern-not-inside: |
+      USER ...
+    pattern: CMD ...
+
+  - id: dockerfile-unpinned-latest-tag
+    languages: [dockerfile]
+    severity: INFO
+    message: >
+      Prefer pinned or digest-backed base images over :latest in production builds.
+    pattern: FROM $IMAGE:latest
+
+  # --- nginx.conf (generic text matcher) ---
+  - id: nginx-missing-server-tokens-off
+    languages: [generic]
+    severity: INFO
+    message: >
+      Consider setting 'server_tokens off;' in nginx.conf to hide version headers.
+    paths:
+      include:
+        - "*nginx*.conf"
+        - "**/nginx*.conf"
+    pattern-not: server_tokens off;
+    pattern: http { ... }
+
+  - id: nginx-autoindex-enabled
+    languages: [generic]
+    severity: WARNING
+    message: >
+      Avoid 'autoindex on;' in SPA/static Nginx configs to prevent directory listing.
+    paths:
+      include:
+        - "*nginx*.conf"
+        - "**/nginx*.conf"
+    pattern: autoindex on;
