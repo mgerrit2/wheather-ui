@@ -9,6 +9,7 @@
     "test": "ng test",
     "serve:ssr:wheather-ui": "node dist/wheather-ui/server/server.mjs",
     "lint": "ng lint",
+    "audit-fix": "npm audit fix",
     "format": "prettier --write \"src/**/*.{ts,html,scss,css,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss,css,json}\""
   },
